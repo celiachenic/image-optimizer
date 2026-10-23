@@ -1,0 +1,6 @@
+node_modules/
+.env
+outputs/
+
+# Personal development notes
+/docs/implemetation_notes.md
