@@ -2,3 +2,10 @@ import dotenv from "dotenv";
 dotenv.config();
 import express from "express";
 export const app = express();
+
+app.get("/health", (req, res) => {
+  return res.status(200).json({
+    status: "ok",
+    service: "image-optimizer",
+  });
+});
