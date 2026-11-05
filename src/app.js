@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 dotenv.config();
 import express from "express";
+import { router as imageRoutes } from "./routes/imageRoutes.js";
 export const app = express();
 
 app.get("/health", (req, res) => {
@@ -9,3 +10,5 @@ app.get("/health", (req, res) => {
     service: "image-optimizer",
   });
 });
+
+app.use("/images", imageRoutes);
