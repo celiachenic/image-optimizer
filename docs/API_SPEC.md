@@ -107,7 +107,7 @@
 |---|---|---|---|---|
 | `file` | File | 是 | — | 最大 5 MiB（5,242,880 bytes）；支援 PNG、JPEG/JPG、WebP |
 | `quality` | Integer | 否 | `80` | 1–100 的整數 |
-| `max_width` | Integer | 否 | `1200` | 1–10000 的整數 |
+| `maxWidth` | Integer | 否 | `1200` | 1–10000 的整數 |
 
 > `multipart/form-data` 的文字欄位在後端接收時通常為字串，須先進行嚴格數值驗證，再轉換為數字。
 >
@@ -117,8 +117,8 @@
 
 - 輸出格式一律為 **WebP**。
 - 根據 `quality` 設定輸出品質。
-- 當原始寬度大於 `max_width` 時，等比例縮小。
-- 當原始寬度小於或等於 `max_width` 時，不放大圖片。
+- 當原始寬度大於 `maxWidth` 時，等比例縮小。
+- 當原始寬度小於或等於 `maxWidth` 時，不放大圖片。
 - 保持原始長寬比例，不裁切。
 - 檔案必須能成功解析為支援的圖片格式，否則拒絕處理。
 - 成功處理後，使用 UUID 產生唯一檔名，避免不同上傳檔案互相覆蓋。
@@ -133,11 +133,11 @@
   "status": "success",
   "data": {
     "id": "550e8400-e29b-41d4-a716-446655440000",
-    "original_size": 2048000,
-    "output_size": 512000,
-    "saved_percent": 75,
-    "preview_url": "http://localhost:3000/images/550e8400-e29b-41d4-a716-446655440000",
-    "download_url": "http://localhost:3000/images/550e8400-e29b-41d4-a716-446655440000/download"
+    "originalSize": 2048000,
+    "outputSize": 512000,
+    "savedPercent": 75,
+    "previewUrl": "http://localhost:3000/images/550e8400-e29b-41d4-a716-446655440000",
+    "downloadUrl": "http://localhost:3000/images/550e8400-e29b-41d4-a716-446655440000/download"
   }
 }
 ```
@@ -146,19 +146,19 @@
 |---|---|---|
 | `status` | String | 成功時為 `success` |
 | `data.id` | UUID (String) | 圖片唯一識別碼 |
-| `data.original_size` | Integer | 原始檔案大小，單位 bytes |
-| `data.output_size` | Integer | 輸出檔案大小，單位 bytes |
-| `data.saved_percent` | Number | 檔案大小變化百分比，四捨五入至小數點後兩位 |
-| `data.preview_url` | URL (String) | 完整圖片預覽網址，格式：`{BASE_URL}/images/{id}` |
-| `data.download_url` | URL (String) | 完整圖片下載網址，格式：`{BASE_URL}/images/{id}/download` |
+| `data.originalSize` | Integer | 原始檔案大小，單位 bytes |
+| `data.outputSize` | Integer | 輸出檔案大小，單位 bytes |
+| `data.savedPercent` | Number | 檔案大小變化百分比，四捨五入至小數點後兩位 |
+| `data.previewUrl` | URL (String) | 完整圖片預覽網址，格式：`{BASE_URL}/images/{id}` |
+| `data.downloadUrl` | URL (String) | 完整圖片下載網址，格式：`{BASE_URL}/images/{id}/download` |
 
-**`saved_percent` 計算公式：**
+**`savedPercent` 計算公式：**
 
 ```text
-(original_size - output_size) / original_size * 100
+(originalSize - outputSize) / originalSize * 100
 ```
 
-> 如果轉檔後的檔案比原始檔案更大，`saved_percent` 可以是負數。
+> 如果轉檔後的檔案比原始檔案更大，`savedPercent` 可以是負數。
 
 **BASE_URL：** 開發環境使用 `http://localhost:3000`；正式部署時由環境設定決定，不將 `localhost` 寫死在程式中。
 
@@ -180,7 +180,7 @@
 | 不支援的圖片格式 | `400 Bad Request` | 不支援此檔案類型 |
 | 圖片損壞或無法解析 | `400 Bad Request` | 圖片無法讀取或格式無效 |
 | `quality` 不符合要求 | `400 Bad Request` | quality 必須為 1–100 的整數 |
-| `max_width` 不符合要求 | `400 Bad Request` | max_width 必須為 1–10000 的整數 |
+| `maxWidth` 不符合要求 | `400 Bad Request` | maxWidth 必須為 1–10000 的整數 |
 | 路由不存在 | `404 Not Found` | 無此路由 |
 | 其他非預期錯誤 | `500 Internal Server Error` | 系統錯誤 |
 
