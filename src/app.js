@@ -2,6 +2,7 @@ import dotenv from "dotenv";
 dotenv.config();
 import express from "express";
 import { router as imageRoutes } from "./routes/imageRoutes.js";
+import errorHandler from "./middlewares/errorHandler.js";
 export const app = express();
 
 app.get("/health", (req, res) => {
@@ -12,3 +13,5 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/images", imageRoutes);
+
+app.use(errorHandler);
