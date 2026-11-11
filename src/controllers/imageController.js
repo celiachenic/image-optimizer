@@ -1,5 +1,6 @@
 import createError from "../utils/createError.js";
-const imageController = (req, res, next) => {
+import processImage from "../services/fileService.js";
+const imageController = async (req, res, next) => {
   const file = req.file;
   if (!file) {
     return next(createError(400, "未上傳圖片"));
@@ -14,16 +15,31 @@ const imageController = (req, res, next) => {
     return next(createError(400, "quality 必須為 1-100 的整數"));
   }
 
-  if (typeof inqutMaxWidth !== "string") {
+  if (typeof inputMaxWidth !== "string") {
     return next(createError(400, "maxWidth 必須為 1-10000 的整數"));
   }
   const maxWidth = Number(inputMaxWidth);
 
-  if (!Number.isInteger(maxWidth) || maxWidth < 1 || maxWidth > 1000) {
+  if (!Number.isInteger(maxWidth) || maxWidth < 1 || maxWidth > 10000) {
     return next(createError(400, "maxWidth 必須為 1-10000 的整數"));
   }
-  return res.status(201).json({
-    status: "success",
-  });
+
+  try {
+    const info = await processImage(req.file.buffer, quality, maxWidth);
+    console.log(info);
+    return res.status(201).json({
+      status: "success",
+      data: {
+        id: "",
+        originalSize: "",
+        outputSize: info.size,
+        savedPercent: "",
+        previewUrl: "",
+        downloadUrl: "",
+      },
+    });
+  } catch (error) {
+    return next(createError(500, "系統錯誤"));
+  }
 };
 export default imageController;

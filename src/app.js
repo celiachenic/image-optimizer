@@ -3,6 +3,8 @@ dotenv.config();
 import express from "express";
 import { router as imageRoutes } from "./routes/imageRoutes.js";
 import errorHandler from "./middlewares/errorHandler.js";
+import createOutputsFile from "./utils/createOutputsFile.js";
+createOutputsFile();
 export const app = express();
 
 app.get("/health", (req, res) => {
