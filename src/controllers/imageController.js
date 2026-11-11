@@ -23,12 +23,16 @@ const imageController = async (req, res, next) => {
   }
 
   try {
-    const info = await processImage(req.file.buffer, quality, maxWidth);
-    console.log(info);
+    const { uuid: id, info } = await processImage(
+      req.file.buffer,
+      quality,
+      maxWidth,
+    );
+    console.log(id, info);
     return res.status(201).json({
       status: "success",
       data: {
-        id: "",
+        id,
         originalSize: "",
         outputSize: info.size,
         savedPercent: "",
