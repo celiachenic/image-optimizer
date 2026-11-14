@@ -4,6 +4,7 @@ import {
   checkInputQuality,
   checkInputMaxWidth,
 } from "../utils/parseImageOptions.js";
+import checkSavedPercent from "../utils/checkSavedPercent.js";
 
 const imageController = async (req, res, next) => {
   const file = req.file;
@@ -24,18 +25,18 @@ const imageController = async (req, res, next) => {
 
   try {
     const { uuid: id, info } = await processImage(
-      req.file.buffer,
+      file.buffer,
       quality,
       maxWidth,
     );
-    console.log(id, info);
+    const savedPercent = checkSavedPercent(file.size, info.size);
     return res.status(201).json({
       status: "success",
       data: {
         id,
-        originalSize: "",
+        originalSize: file.size,
         outputSize: info.size,
-        savedPercent: "",
+        savedPercent,
         previewUrl: "",
         downloadUrl: "",
       },

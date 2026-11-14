@@ -4,7 +4,7 @@ import checkMimeType from "../utils/checkImageMimeType.js";
 
 function fileFilter(req, file, cb) {
   if (!checkFileExtension(file.originalname) || !checkMimeType(file.mimetype)) {
-    const error = new Error("檔案類型不符")
+    const error = new Error("不支援此檔案類型")
     error.statusCode = 400;
     return cb(error);
   }
