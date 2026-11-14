@@ -5,6 +5,8 @@ import {
   checkInputMaxWidth,
 } from "../utils/parseImageOptions.js";
 import checkSavedPercent from "../utils/checkSavedPercent.js";
+import "dotenv/config";
+const { BASE_URL } = process.env;
 
 const imageController = async (req, res, next) => {
   const file = req.file;
@@ -37,8 +39,8 @@ const imageController = async (req, res, next) => {
         originalSize: file.size,
         outputSize: info.size,
         savedPercent,
-        previewUrl: "",
-        downloadUrl: "",
+        previewUrl: `${BASE_URL}/images/${id}`,
+        downloadUrl: `${BASE_URL}/images/${id}/download`,
       },
     });
   } catch (error) {
