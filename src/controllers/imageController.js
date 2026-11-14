@@ -1,5 +1,5 @@
 import createError from "../utils/createError.js";
-import processImage from "../services/fileService.js";
+import processImage from "../services/imageService.js";
 import {
   checkInputQuality,
   checkInputMaxWidth,
@@ -8,7 +8,7 @@ import checkSavedPercent from "../utils/checkSavedPercent.js";
 import "dotenv/config";
 const { BASE_URL } = process.env;
 
-const imageController = async (req, res, next) => {
+const optimizeImage = async (req, res, next) => {
   const file = req.file;
   if (!file) {
     return next(createError(400, "未上傳圖片"));
@@ -47,4 +47,7 @@ const imageController = async (req, res, next) => {
     return next(createError(500, "系統錯誤"));
   }
 };
-export default imageController;
+
+const previewImage = async (req, res, next) => {};
+const downloadImage = async (req, res, next) => {};
+export { optimizeImage, previewImage, downloadImage };
