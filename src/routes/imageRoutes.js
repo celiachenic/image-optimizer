@@ -3,4 +3,4 @@ export const router = express.Router();
 import upload from "../middlewares/upload.js";
 import imageController from "../controllers/imageController.js";
 
-router.post("/", upload.single("image"), imageController);
+router.post("/", upload.single("file"), imageController);
