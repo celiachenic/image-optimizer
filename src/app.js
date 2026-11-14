@@ -15,5 +15,10 @@ app.get("/health", (req, res) => {
 });
 
 app.use("/images", imageRoutes);
-
 app.use(errorHandler);
+app.use((req,res)=>{
+    return res.status(404).json({
+    status: "error",
+    message: "無此路由",
+  });
+})
