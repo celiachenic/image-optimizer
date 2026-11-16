@@ -7,6 +7,8 @@ import {
 import checkSavedPercent from "../utils/checkSavedPercent.js";
 import "dotenv/config";
 const { BASE_URL } = process.env;
+import path from "node:path";
+const rootDir = process.cwd();
 
 const optimizeImage = async (req, res, next) => {
   const file = req.file;
@@ -48,6 +50,20 @@ const optimizeImage = async (req, res, next) => {
   }
 };
 
-const previewImage = async (req, res, next) => {};
-const downloadImage = async (req, res, next) => {};
+const previewImage = (req, res, next) => {
+  const { id } = req.params;
+  res.sendFile(path.join(rootDir, "outputs", `${id}.webp`), (error) => {
+    if (error) {
+      return next(createError(500, "系統錯誤"));
+    } else return;
+  });
+};
+const downloadImage = (req, res, next) => {
+  const { id } = req.params;
+  res.download(path.join(rootDir, "outputs", `${id}.webp`), (error) => {
+    if (error) {
+      return next(createError(500, "系統錯誤"));
+    } else return;
+  });
+};
 export { optimizeImage, previewImage, downloadImage };
