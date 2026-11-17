@@ -5,6 +5,7 @@ import {
   checkInputMaxWidth,
 } from "../utils/parseImageOptions.js";
 import checkSavedPercent from "../utils/checkSavedPercent.js";
+import uuidValidator from "../utils/validateUuid.js";
 import "dotenv/config";
 const { BASE_URL } = process.env;
 import path from "node:path";
@@ -52,6 +53,9 @@ const optimizeImage = async (req, res, next) => {
 
 const previewImage = (req, res, next) => {
   const { id } = req.params;
+  if (!uuidValidator(id)) {
+    return next(createError(400, "圖片 ID 格式錯誤"));
+  }
   res.sendFile(path.join(rootDir, "outputs", `${id}.webp`), (error) => {
     if (error) {
       return next(createError(500, "系統錯誤"));
@@ -60,6 +64,9 @@ const previewImage = (req, res, next) => {
 };
 const downloadImage = (req, res, next) => {
   const { id } = req.params;
+  if (!uuidValidator(id)) {
+    return next(createError(400, "圖片 ID 格式錯誤"));
+  }
   res.download(path.join(rootDir, "outputs", `${id}.webp`), (error) => {
     if (error) {
       return next(createError(500, "系統錯誤"));
