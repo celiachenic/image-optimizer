@@ -6,6 +6,8 @@ import {
 } from "../utils/parseImageOptions.js";
 import checkSavedPercent from "../utils/checkSavedPercent.js";
 import uuidValidator from "../utils/validateUuid.js";
+import checkFileExists from "../utils/checkFileExists.js";
+
 import "dotenv/config";
 const { BASE_URL } = process.env;
 import path from "node:path";
@@ -51,10 +53,13 @@ const optimizeImage = async (req, res, next) => {
   }
 };
 
-const previewImage = (req, res, next) => {
+const previewImage = async (req, res, next) => {
   const { id } = req.params;
   if (!uuidValidator(id)) {
     return next(createError(400, "圖片 ID 格式錯誤"));
+  }
+  if (!(await checkFileExists(id))) {
+    return next(createError(404, "圖片不存在或已過期"));
   }
   res.sendFile(path.join(rootDir, "outputs", `${id}.webp`), (error) => {
     if (error) {
@@ -62,10 +67,13 @@ const previewImage = (req, res, next) => {
     } else return;
   });
 };
-const downloadImage = (req, res, next) => {
+const downloadImage = async (req, res, next) => {
   const { id } = req.params;
   if (!uuidValidator(id)) {
     return next(createError(400, "圖片 ID 格式錯誤"));
+  }
+  if (!(await checkFileExists(id))) {
+    return next(createError(404, "圖片不存在或已過期"));
   }
   res.download(path.join(rootDir, "outputs", `${id}.webp`), (error) => {
     if (error) {
