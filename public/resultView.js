@@ -27,7 +27,9 @@ const successResult = (data) => {
       const a = document.createElement("a");
       a.textContent = item.frontendTitle;
       a.setAttribute("href", data[item.title]);
-      a.setAttribute('target', '_blank')
+      if (title === "previewUrl") {
+        a.setAttribute("target", "_blank");
+      }
       li.appendChild(a);
     } else if (title === "originalSize" || title === "outputSize") {
       li.textContent = `${item.frontendTitle}：${data[item.title]} Bytes`;
