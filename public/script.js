@@ -14,6 +14,6 @@ form.addEventListener("submit", async (event) => {
     }
     successResult(result.data);
   } catch (error) {
-    failResult(error.message);
+    failResult(error);
   } 
 });
