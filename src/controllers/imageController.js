@@ -49,7 +49,7 @@ const optimizeImage = async (req, res, next) => {
       },
     });
   } catch (error) {
-    return next(createError(500, "系統錯誤"));
+    return next(createError(400, "圖片無法讀取或格式無效"));
   }
 };
 

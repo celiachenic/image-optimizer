@@ -2,7 +2,7 @@ const success = document.querySelector("#success");
 const fail = document.querySelector("#fail");
 
 const checkSavedPercent = (percent) => {
-  if (percent > 0) {
+  if (percent < 0) {
     return `檔案增大 ${percent} %`;
   } else if (percent === 0) {
     return `檔案維持原大小`;
@@ -55,6 +55,7 @@ const successResult = (data) => {
 };
 
 const failResult = (error) => {
+  success.textContent = ""
   fail.textContent = `圖片處理失敗：${error.message}`;
 };
 

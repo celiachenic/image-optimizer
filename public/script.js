@@ -20,13 +20,8 @@ form.addEventListener("submit", async (event) => {
     }
     controller = currentController;
     showProcessingMessage();
-    const response = await uploadImage(form, currentController.signal);
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.message || "上傳失敗");
-    }
-    successResult(result.data);
+    const data = await uploadImage(form, currentController.signal);
+    successResult(data);
   } catch (error) {
     if (controller === currentController) {
       failResult(error);
