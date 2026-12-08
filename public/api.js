@@ -1,4 +1,4 @@
-const uploadImage = (form) => {
+const uploadImage = (form, signal) => {
   const formData = new FormData(form);
   // 整理 quality、maxWidth：去除頭尾空白，並從 FormData 移除空值欄位。
   // 未傳送的欄位在後端讀取時為 undefined，因此會套用後端的預設值。
@@ -13,10 +13,10 @@ const uploadImage = (form) => {
       formData.set(field, cleanedValue);
     }
   }
-
   return fetch("/images", {
     method: "POST",
     body: formData,
+    signal,
   });
 };
 

@@ -2,11 +2,19 @@ const form = document.querySelector("form");
 import { uploadImage } from "./api.js";
 import { resetResult, successResult, failResult } from "./resultView.js";
 
+let controller;
+
 form.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  resetResult();
+  const currentController = new AbortController();
   try {
-    const response = await uploadImage(form);
+    event.preventDefault();
+    resetResult();
+    if (controller) {
+      // controller 不為 null 就取消之前的請求
+      controller.abort();
+    }
+    controller = currentController;
+    const response = await uploadImage(form, currentController.signal);
     const result = await response.json();
 
     if (!response.ok) {
@@ -14,6 +22,12 @@ form.addEventListener("submit", async (event) => {
     }
     successResult(result.data);
   } catch (error) {
-    failResult(error);
-  } 
+    if (controller === currentController) {
+      failResult(error);
+    }
+  } finally {
+    if (controller === currentController) {
+      controller = null;
+    }
+  }
 });
