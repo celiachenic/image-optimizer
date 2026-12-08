@@ -1,6 +1,11 @@
 const form = document.querySelector("form");
 import { uploadImage } from "./api.js";
-import { resetResult, successResult, failResult } from "./resultView.js";
+import {
+  resetResult,
+  successResult,
+  failResult,
+  showProcessingMessage,
+} from "./resultView.js";
 
 let controller;
 
@@ -14,6 +19,7 @@ form.addEventListener("submit", async (event) => {
       controller.abort();
     }
     controller = currentController;
+    showProcessingMessage();
     const response = await uploadImage(form, currentController.signal);
     const result = await response.json();
 

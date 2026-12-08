@@ -1,9 +1,23 @@
 const success = document.querySelector("#success");
 const fail = document.querySelector("#fail");
 
+const checkSavedPercent = (percent) => {
+  if (percent > 0) {
+    return `檔案增大 ${percent} %`;
+  } else if (percent === 0) {
+    return `檔案維持原大小`;
+  } else {
+    return `檔案縮小 ${percent} %`;
+  }
+};
+
 const resetResult = () => {
   fail.textContent = "";
   success.textContent = "";
+};
+
+const showProcessingMessage = () => {
+  success.textContent = "圖片處理中...";
 };
 
 const successResult = (data) => {
@@ -22,19 +36,19 @@ const successResult = (data) => {
     const { title } = item;
     const li = document.createElement("li");
     if (title === "id") {
-      li.textContent = `${item.frontendTitle}：${data[item.title]}`;
+      li.textContent = `${item.frontendTitle}：${data[title]}`;
     } else if (title === "downloadUrl" || title === "previewUrl") {
       const a = document.createElement("a");
       a.textContent = item.frontendTitle;
-      a.setAttribute("href", data[item.title]);
+      a.setAttribute("href", data[title]);
       if (title === "previewUrl") {
         a.setAttribute("target", "_blank");
       }
       li.appendChild(a);
     } else if (title === "originalSize" || title === "outputSize") {
-      li.textContent = `${item.frontendTitle}：${data[item.title]} Bytes`;
+      li.textContent = `${item.frontendTitle}：${data[title]} Bytes`;
     } else if (title === "savedPercent") {
-      li.textContent = `${item.frontendTitle}：${data[item.title]} %`;
+      li.textContent = `${item.frontendTitle}：${checkSavedPercent(data[title])}`;
     }
     list.appendChild(li);
   }
@@ -44,4 +58,4 @@ const failResult = (error) => {
   fail.textContent = `圖片處理失敗：${error.message}`;
 };
 
-export { resetResult, successResult, failResult };
+export { resetResult, successResult, failResult, showProcessingMessage };
