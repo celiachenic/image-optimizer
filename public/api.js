@@ -21,7 +21,7 @@ const uploadImage = async (form, signal) => {
     });
     if (!response.ok) {
       const body = await response.json().catch(() => null);
-      throw new Error(body?.message || `上傳失敗（${response.status}`);
+      throw new Error(body?.message || `上傳失敗（${response.status})`);
     }
     const data = await response.json();
 
